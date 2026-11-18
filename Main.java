@@ -1,40 +1,96 @@
-//Día 1: Variables y Operadores Aritméticos
+
+/**
+ * Día 3:
+ * Calculates the remaining balance after monthly expenses.
+ *
+ * @param ingresosMensuales Total monthly income.
+ * @param totalGastos Total monthly expenses.
+ * @return Remaining balance after expenses.
+ */
+
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
-        double ingresosMensuales = 100;
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Ingresos mensuales: ");
+        double ingresosMensuales = scanner.nextDouble();
+        System.out.print("Ingrese gastos de alimentación: ");
+        double gastosAlimentacion = scanner.nextDouble();
+        System.out.print("Ingrese gastos de transporte: ");
+        double gastosTransporte = scanner.nextDouble();
+        System.out.print("Ingrese gastos de entrenamiento: ");
+        double gastosEntrenamiento = scanner.nextDouble();
 
-        double alimentacion = 200;
-        double transporte = 500;
-        double entrenamiento = 10;
+        double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte, gastosEntrenamiento);
+        double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
+        double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
+        String evaluacionSaldo = evaluarSaldo(saldoRestante);
+        String evaluacionAhorro = evaluarAhorro(porcentajeAhorro);
 
-        double totalGastos = alimentacion + transporte + entrenamiento;
-        double saldoRestante = ingresosMensuales - totalGastos;
+        int opcion;
+        do {
+            mostrarMenu();
+            System.out.print("Seleccione una opción: ");
+            opcion = scanner.nextInt();
+            switch (opcion) {
+                case 1 -> System.out.println("Ingresos mensuales: " + ingresosMensuales);
+                case 2 -> System.out.println("Gastos totales: " + totalGastos);
+                case 3 -> System.out.println("Saldo restante: " + saldoRestante + "\n" + evaluacionSaldo);
+                case 4 ->
+                    System.out.println("Porcentaje de ahorro: " + porcentajeAhorro + "%" + "\n" + evaluacionAhorro);
+                case 5 -> System.out.println(" Gracias por utilizar el programa");
+                default -> System.out.println("Opción inválida");
+            }
 
-        double porcentajeAhorro = (saldoRestante/ingresosMensuales) * 100;
+        } while (opcion != 5);
 
-        System.out.println("Total de gastos: $" + totalGastos);
-        System.out.println("Saldo restante: $" + saldoRestante);
-        System.out.println("Porcentaje de ahorro: " + porcentajeAhorro + "%");
-
-        //Día 2: Condicionales
-        if (saldoRestante > 0) {
-            System.out.println("Tienes dinero disponible");
-        } else if (saldoRestante == 0) {
-            System.out.println("Has utilizado todos tus ingresos");
-        } else {
-            System.out.println("Tus gastos han superado tus ingresos");
-        }
-
-        //Operadores Lógicos
-        if (porcentajeAhorro >= 20) {
-            System.out.println("Meta de ahorro alcanzada: " + porcentajeAhorro + "%");
-        } else if (porcentajeAhorro > 0 && porcentajeAhorro < 20) {
-            System.out.println("Puedes mejorar tus ahorros: " + porcentajeAhorro + "%");
-        } else {
-            System.out.println("No has generado ahorros");
-        }
-
-
+        scanner.close();
     }
+
+    // Repeat the menu until the user selects the exit option.
+    public static void mostrarMenu() {
+        System.out.println("\n===== PERSONAL FINANCE MANAGER =====\n");
+        System.out.println("1. Consultar ingresos mensuales");
+        System.out.println("2. Consultar gastos totales");
+        System.out.println("3. Consultar saldo restante");
+        System.out.println("4. Consultar porcentaje de ahorro");
+        System.out.println("5. Salir");
+    }
+
+    // Calculate financial results once before displaying the menu.
+    public static double calcularGastos(double gastosAlimentacion, double gastosTransporte,
+            double gastosEntrenamiento) {
+        return gastosAlimentacion + gastosTransporte + gastosEntrenamiento;
+    }
+
+    public static double calcularSaldo(double ingresosMensuales, double totalGastos) {
+        return ingresosMensuales - totalGastos;
+    }
+
+    public static double calcularPorcentajeAhorro(double ingresosMensuales, double saldoRestante) {
+        return (saldoRestante / ingresosMensuales) * 100;
+    }
+
+    public static String evaluarSaldo(double saldoRestante) {
+        if (saldoRestante > 0) {
+            return "Tienes dinero disponible";
+        } else if (saldoRestante == 0) {
+            return "Has utilizado todos tus ingresos";
+        } else {
+            return "Tus gastos han superado tus ingresos";
+        }
+    }
+
+    public static String evaluarAhorro(double porcentajeAhorro) {
+        if (porcentajeAhorro >= 20) {
+            return "Meta de ahorro alcanzada";
+        } else if (porcentajeAhorro > 0 && porcentajeAhorro < 20) {
+            return "Ahorro insuficiente";
+        } else {
+            return "No se ha logrado ahorrar";
+        }
+    }
+
 }
