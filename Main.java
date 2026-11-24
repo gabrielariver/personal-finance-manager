@@ -23,6 +23,15 @@ public class Main {
         System.out.print("Ingrese gastos de entrenamiento: ");
         double gastosEntrenamiento = scanner.nextDouble();
 
+        //day 5: POO
+        Transaction gasto1 = new Transaction("Alimentación", gastosAlimentacion);
+        Transaction gasto2 = new Transaction("Transporte", gastosTransporte);
+        Transaction gasto3 = new Transaction("Entrenamiento", gastosEntrenamiento);
+
+        gasto1.mostrarDetalle();
+        gasto2.mostrarDetalle();
+        gasto3.mostrarDetalle();
+
         double[] gastos = { gastosAlimentacion, gastosTransporte, gastosEntrenamiento};
 
         // Accumulate expenses outside the loop to preserve
