@@ -23,7 +23,19 @@ public class Main {
         System.out.print("Ingrese gastos de entrenamiento: ");
         double gastosEntrenamiento = scanner.nextDouble();
 
-        double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte, gastosEntrenamiento);
+        double[] gastos = { gastosAlimentacion, gastosTransporte, gastosEntrenamiento};
+
+        // Accumulate expenses outside the loop to preserve
+        // the running total across iterations.
+        double totalGastos = 0;
+        for (double gasto: gastos) {
+            totalGastos += gasto;
+        }
+
+        System.out.println("El total de gastos es: " + totalGastos);
+    
+
+        //double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte, gastosEntrenamiento);
         double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
         double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
         String evaluacionSaldo = evaluarSaldo(saldoRestante);
@@ -60,10 +72,13 @@ public class Main {
     }
 
     // Calculate financial results once before displaying the menu.
-    public static double calcularGastos(double gastosAlimentacion, double gastosTransporte,
-            double gastosEntrenamiento) {
-        return gastosAlimentacion + gastosTransporte + gastosEntrenamiento;
-    }
+    /*
+     * public static double calcularGastos(double gastosAlimentacion, double
+     * gastosTransporte,
+     * double gastosEntrenamiento) {
+     * return gastosAlimentacion + gastosTransporte + gastosEntrenamiento;
+     * }
+     */
 
     public static double calcularSaldo(double ingresosMensuales, double totalGastos) {
         return ingresosMensuales - totalGastos;
