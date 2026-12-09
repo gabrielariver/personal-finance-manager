@@ -13,38 +13,38 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Ingresos mensuales: ");
-        double ingresosMensuales = scanner.nextDouble();
-        System.out.print("Ingrese gastos de alimentación: ");
-        double gastosAlimentacion = scanner.nextDouble();
-        System.out.print("Ingrese gastos de transporte: ");
-        double gastosTransporte = scanner.nextDouble();
-        System.out.print("Ingrese gastos de entrenamiento: ");
-        double gastosEntrenamiento = scanner.nextDouble();
 
-        //day 5: POO
-        Transaction gasto1 = new Transaction("Alimentación", gastosAlimentacion);
-        Transaction gasto2 = new Transaction("Transporte", gastosTransporte);
-        Transaction gasto3 = new Transaction("Entrenamiento", gastosEntrenamiento);
+        // day 10: exception handling
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Ingrese ingresos mensuales: ");
+        double ingresosMensuales = scanner.nextDouble();
+        
+        Transaction gasto1 = crearTransaccionValida(scanner, "Alimentación");
+        Transaction gasto2 = crearTransaccionValida(scanner, "Transporte");
+        Transaction gasto3 = crearTransaccionValida(scanner, "Entrenamiento");
 
         gasto1.mostrarDetalle();
         gasto2.mostrarDetalle();
         gasto3.mostrarDetalle();
 
-        double[] gastos = { gastosAlimentacion, gastosTransporte, gastosEntrenamiento};
+        double[] gastos = { 
+            gasto1.getMonto(), 
+            gasto2.getMonto(), 
+            gasto3.getMonto() 
+        };
 
         // Accumulate expenses outside the loop to preserve
         // the running total across iterations.
         double totalGastos = 0;
-        for (double gasto: gastos) {
+        for (double gasto : gastos) {
             totalGastos += gasto;
         }
 
         System.out.println("El total de gastos es: " + totalGastos);
-    
 
-        //double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte, gastosEntrenamiento);
+        // double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte,
+        // gastosEntrenamiento);
         double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
         double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
         String evaluacionSaldo = evaluarSaldo(saldoRestante);
@@ -68,6 +68,18 @@ public class Main {
         } while (opcion != 5);
 
         scanner.close();
+    }
+
+    public static Transaction crearTransaccionValida(Scanner scanner, String categoria) {
+        while (true) {
+            try {
+                System.out.print("Ingrese gastos de " + categoria.toLowerCase() + ": ");
+                double monto = scanner.nextDouble();
+                return new Transaction(categoria, monto);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     // Repeat the menu until the user selects the exit option.
