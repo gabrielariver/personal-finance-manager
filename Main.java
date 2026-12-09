@@ -8,7 +8,10 @@
  * @return Remaining balance after expenses.
  */
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.util.Optional;
 
 public class Main {
 
@@ -19,7 +22,7 @@ public class Main {
 
         System.out.print("Ingrese ingresos mensuales: ");
         double ingresosMensuales = scanner.nextDouble();
-        
+
         Transaction gasto1 = crearTransaccionValida(scanner, "Alimentación");
         Transaction gasto2 = crearTransaccionValida(scanner, "Transporte");
         Transaction gasto3 = crearTransaccionValida(scanner, "Entrenamiento");
@@ -28,23 +31,27 @@ public class Main {
         gasto2.mostrarDetalle();
         gasto3.mostrarDetalle();
 
-        double[] gastos = { 
-            gasto1.getMonto(), 
-            gasto2.getMonto(), 
-            gasto3.getMonto() 
-        };
+        List<Transaction> transacciones = new ArrayList<>();
+        transacciones.add(gasto1);
+        transacciones.add(gasto2);
+        transacciones.add(gasto3);
 
-        // Accumulate expenses outside the loop to preserve
-        // the running total across iterations.
-        double totalGastos = 0;
-        for (double gasto : gastos) {
-            totalGastos += gasto;
-        }
+        double totalGastos = transacciones.stream()
+                .mapToDouble(t -> t.getMonto())
+                .sum();
 
+        long gastosMayores = transacciones.stream()
+                .filter(t -> t.getMonto() > 50)
+                .count();
+        Optional<Transaction> montoMayor = transacciones.stream()
+                .filter(t -> t.getMonto() > 100)
+                .findFirst();
+
+        montoMayor.ifPresent(t -> t.mostrarDetalle());
         System.out.println("El total de gastos es: " + totalGastos);
+        System.out.println("Número de gastos mayores a $50: " + gastosMayores);
 
-        // double totalGastos = calcularGastos(gastosAlimentacion, gastosTransporte,
-        // gastosEntrenamiento);
+
         double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
         double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
         String evaluacionSaldo = evaluarSaldo(saldoRestante);
