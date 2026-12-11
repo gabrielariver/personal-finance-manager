@@ -1,13 +1,3 @@
-
-/**
- * Día 3:
- * Calculates the remaining balance after monthly expenses.
- *
- * @param ingresosMensuales Total monthly income.
- * @param totalGastos Total monthly expenses.
- * @return Remaining balance after expenses.
- */
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -36,9 +26,8 @@ public class Main {
         transacciones.add(gasto2);
         transacciones.add(gasto3);
 
-        double totalGastos = transacciones.stream()
-                .mapToDouble(t -> t.getMonto())
-                .sum();
+        double totalGastos = calcularGastos(transacciones);
+        System.out.println("Total de gastos: " + totalGastos);
 
         long gastosMayores = transacciones.stream()
                 .filter(t -> t.getMonto() > 50)
@@ -48,10 +37,17 @@ public class Main {
                 .findFirst();
 
         montoMayor.ifPresent(t -> t.mostrarDetalle());
-        System.out.println("El total de gastos es: " + totalGastos);
         System.out.println("Número de gastos mayores a $50: " + gastosMayores);
 
-
+                
+        /**
+         * Día 3:
+         * Calculates the remaining balance after monthly expenses.
+         *
+         * @param ingresosMensuales Total monthly income.
+         * @param totalGastos Total monthly expenses.
+         * @return Remaining balance after expenses.
+         */
         double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
         double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
         String evaluacionSaldo = evaluarSaldo(saldoRestante);
@@ -100,13 +96,13 @@ public class Main {
     }
 
     // Calculate financial results once before displaying the menu.
-    /*
-     * public static double calcularGastos(double gastosAlimentacion, double
-     * gastosTransporte,
-     * double gastosEntrenamiento) {
-     * return gastosAlimentacion + gastosTransporte + gastosEntrenamiento;
-     * }
-     */
+   
+    public static double calcularGastos(List<Transaction> transacciones) {
+        return transacciones.stream()
+        .mapToDouble(t -> t.getMonto())
+        .sum();
+     }
+     
 
     public static double calcularSaldo(double ingresosMensuales, double totalGastos) {
         return ingresosMensuales - totalGastos;
