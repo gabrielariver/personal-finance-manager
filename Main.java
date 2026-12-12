@@ -26,7 +26,9 @@ public class Main {
         transacciones.add(gasto2);
         transacciones.add(gasto3);
 
-        double totalGastos = calcularGastos(transacciones);
+        FinanceCalculator calculator = new FinanceCalculator();
+
+        double totalGastos = calculator.calcularTotalGastos(transacciones);
         System.out.println("Total de gastos: " + totalGastos);
 
         long gastosMayores = transacciones.stream()
@@ -39,17 +41,8 @@ public class Main {
         montoMayor.ifPresent(t -> t.mostrarDetalle());
         System.out.println("Número de gastos mayores a $50: " + gastosMayores);
 
-                
-        /**
-         * Día 3:
-         * Calculates the remaining balance after monthly expenses.
-         *
-         * @param ingresosMensuales Total monthly income.
-         * @param totalGastos Total monthly expenses.
-         * @return Remaining balance after expenses.
-         */
-        double saldoRestante = calcularSaldo(ingresosMensuales, totalGastos);
-        double porcentajeAhorro = calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
+        double saldoRestante = calculator.calcularSaldo(ingresosMensuales, totalGastos);
+        double porcentajeAhorro = calculator.calcularPorcentajeAhorro(ingresosMensuales, saldoRestante);
         String evaluacionSaldo = evaluarSaldo(saldoRestante);
         String evaluacionAhorro = evaluarAhorro(porcentajeAhorro);
 
@@ -93,23 +86,6 @@ public class Main {
         System.out.println("3. Consultar saldo restante");
         System.out.println("4. Consultar porcentaje de ahorro");
         System.out.println("5. Salir");
-    }
-
-    // Calculate financial results once before displaying the menu.
-   
-    public static double calcularGastos(List<Transaction> transacciones) {
-        return transacciones.stream()
-        .mapToDouble(t -> t.getMonto())
-        .sum();
-     }
-     
-
-    public static double calcularSaldo(double ingresosMensuales, double totalGastos) {
-        return ingresosMensuales - totalGastos;
-    }
-
-    public static double calcularPorcentajeAhorro(double ingresosMensuales, double saldoRestante) {
-        return (saldoRestante / ingresosMensuales) * 100;
     }
 
     public static String evaluarSaldo(double saldoRestante) {
