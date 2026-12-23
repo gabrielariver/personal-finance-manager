@@ -1,4 +1,3 @@
-package src.main.java;
 public class TransactionDemo {
     public static void main(String[] args) {
         Transaction gasto1 = new Transaction("Alimentación", 180.50);
