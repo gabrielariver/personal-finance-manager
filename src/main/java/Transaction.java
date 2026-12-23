@@ -1,3 +1,4 @@
+package src.main.java;
 //Day 6: Getters, Setters, Encapsulation, Modifiers
 public class Transaction {
     // Attributes

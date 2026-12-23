@@ -1,3 +1,4 @@
+package src.main.java;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -24,7 +25,7 @@ public class Main {
         List<Transaction> transacciones = new ArrayList<>();
         transacciones.add(gasto1);
         transacciones.add(gasto2);
-        transacciones.add(gasto3);
+        transacciones.add(gasto3); 
 
         FinanceCalculator calculator = new FinanceCalculator();
 
